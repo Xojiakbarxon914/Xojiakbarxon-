@@ -1,0 +1,6 @@
+anthropic>=2.14.0
+pydantic>=2.7
+pyyaml>=6.0
+requests>=2.31
+faster-whisper>=1.0
+yt-dlp>=2025.1.1

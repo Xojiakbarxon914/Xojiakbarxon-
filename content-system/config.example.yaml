@@ -1,0 +1,69 @@
+# Nusxa oling:  cp config.example.yaml config.yaml   va o'zingizga moslang.
+# Sirlar (tokenlar) bu yerga EMAS, .env fayliga yoki GitHub Secrets ga yoziladi.
+
+language: uz              # ssenariy tili: uz | ru | en
+niche: "Sun'iy intellekt (Claude, ChatGPT) yordamida ish va kontentni avtomatlashtirish"
+persona: |
+  O'zbek tilida gapiradigan kontent-meyker. Sun'iy intellekt bilan oddiy odamlar
+  vaqtini qanday tejashi mumkinligini amaliy misollar bilan ko'rsatadi.
+  Ohang: do'stona, qisqa, aniq, ortiqcha va'dalarsiz.
+
+# Tahlil qilinadigan raqobatchilar (faqat Business/Creator akkauntlar ishlaydi).
+competitors:
+  - theromanknox
+  - justyn.ai
+  - agentpoly
+
+discover:
+  posts_per_account: 30     # har akkauntdan nechta so'nggi post
+  max_age_days: 60          # bundan eski roliklar e'tiborga olinmaydi
+  comment_weight: 3.0       # reaksiya = like + 3 * komment
+  min_outlier_ratio: 3.0    # muallif medianasidan kamida 3 barobar ko'p
+  max_new_per_night: 5      # bir kechada nechta yangi rolik tahlil qilinadi
+
+transcribe:
+  model: small              # faster-whisper: tiny | base | small | medium
+  language: null            # null = avtomatik aniqlash
+
+analyze:
+  frames: 6                 # Claude ga yuboriladigan kadrlar soni
+  keep_media: false         # yuklangan roliklarni saqlab qo'yish
+
+claude:
+  model: claude-opus-5-5
+  effort: high              # low | medium | high | xhigh | max
+
+write:
+  target_seconds: 45
+  reference_count: 8        # nechta eng yaxshi tahlil namuna sifatida beriladi
+  cta: "izohga 'SETAP' deb yozishga chaqiring - yozganlarga tizim qanday ishlashini yuboraman"
+
+voice:
+  model_id: eleven_v3       # o'zbek tili uchun eleven_v3; ru/en uchun eleven_multilingual_v2 ham bo'ladi
+  language_code: null       # masalan "uz" - model qo'llasa
+  settings: null            # masalan {stability: 0.5, similarity_boost: 0.8}
+
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  backgrounds_dir: assets/backgrounds   # o'z fon kliplaringizni shu papkaga qo'ying
+  darken: 0.12
+  hook_seconds: 2.2
+  style:
+    font: "DejaVu Sans"
+    accent_color: "FF6A2B"
+    sub_size: 78
+    title_size: 92
+    hook_size: 120
+
+publish:
+  auto_publish: false       # birinchi haftada false qoldiring: video tayyorlanadi, siz ko'rib joylaysiz
+  share_to_feed: true
+
+instagram:
+  api_version: v21.0
+
+paths:
+  data_dir: data
+  topics: topics.txt
