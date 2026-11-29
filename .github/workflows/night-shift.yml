@@ -1,0 +1,90 @@
+name: Tungi smena
+
+on:
+  schedule:
+    - cron: "55 22 * * *"   # har kuni 03:55 Toshkent vaqti (UTC+5)
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Mavzu (bo'sh bo'lsa topics.txt yoki Claude tanlaydi)"
+        required: false
+      publish:
+        description: "Instagramga joylash"
+        type: choice
+        options: [config, "yes", "no"]
+        default: config
+
+concurrency:
+  group: night-shift
+  cancel-in-progress: false
+
+jobs:
+  night:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: content-system
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: content-system/requirements.txt
+
+      - name: ffmpeg va shriftlar
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Kutubxonalar
+        run: pip install -r requirements.txt
+
+      - name: Bazani tiklash (tahlillar, ishlatilgan mavzular)
+        uses: actions/cache/restore@v4
+        with:
+          path: content-system/data/content.db
+          key: contentsys-db-${{ github.run_id }}
+          restore-keys: contentsys-db-
+
+      - name: Whisper modeli keshi
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-models-v1
+
+      - name: Tungi smena
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TOPIC: ${{ inputs.topic }}
+          PUBLISH: ${{ inputs.publish || 'config' }}
+        run: |
+          args=()
+          [ -n "$TOPIC" ] && args+=(--topic "$TOPIC")
+          [ "$PUBLISH" = "yes" ] && args+=(--publish)
+          [ "$PUBLISH" = "no" ] && args+=(--no-publish)
+          python -m contentsys night "${args[@]}"
+
+      - name: Bazani saqlash
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: content-system/data/content.db
+          key: contentsys-db-${{ github.run_id }}
+
+      - name: Tayyor video va hisobot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-shift-${{ github.run_id }}
+          path: |
+            content-system/data/videos/
+            content-system/data/runs/
+          retention-days: 14
+          if-no-files-found: ignore

@@ -1,0 +1,7 @@
+# Mavzular navbati - har kecha hali ishlatilmagan birinchi qator olinadi ("Тема: выбрал я").
+# Navbat bo'sh qolsa, Claude tahlillar bazasiga qarab o'zi mavzu tanlaydi.
+# '#' bilan boshlangan qatorlar o'tkazib yuboriladi.
+
+Claude bilan 10 daqiqada Instagram uchun bir haftalik kontent-reja tuzish
+Sun'iy intellekt menga har kuni 2 soat vaqt tejab beradigan 3 ta oddiy ish
+Nega ko'pchilik ChatGPT dan noto'g'ri foydalanadi va qanday to'g'ri so'rash kerak
