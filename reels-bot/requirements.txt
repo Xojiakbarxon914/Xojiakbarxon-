@@ -1,0 +1,6 @@
+aiogram>=3.34,<4
+anthropic>=2.14,<3
+faster-whisper>=1.2,<2
+pydantic>=2.13,<3
+python-dotenv>=1.2
+PyYAML>=6.0
