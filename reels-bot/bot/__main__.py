@@ -18,6 +18,7 @@ from .llm import ClaudePlanner
 from .media import Transcriber
 from .pipeline import Pipeline
 from .templates import load_templates
+from .tg_session import EnvProxySession, env_has_proxy
 
 log = logging.getLogger("bot")
 
@@ -38,9 +39,10 @@ async def main() -> None:
     else:
         log.info("Claude: %s, effort=%s", settings.claude_model, settings.claude_effort)
 
-    session = None
+    session_cls = EnvProxySession if env_has_proxy() else AiohttpSession
+    session = session_cls()
     if settings.telegram_api_url:
-        session = AiohttpSession(api=TelegramAPIServer.from_base(settings.telegram_api_url, is_local=True))
+        session = session_cls(api=TelegramAPIServer.from_base(settings.telegram_api_url, is_local=True))
         log.info("Local Bot API server: %s", settings.telegram_api_url)
     bot = Bot(settings.telegram_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
