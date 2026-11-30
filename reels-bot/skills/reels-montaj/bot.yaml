@@ -1,0 +1,15 @@
+# Bot uchun shablon sozlamalari (skill matnidan tashqari).
+title: Reels montaj
+price: 50                 # quvvat (⚡)
+price_unit_seconds: 90    # har boshlangan 90 soniya uchun `price`
+landscape: blur           # gorizontal video: blur (xira fon) yoki crop (markazdan qirqish)
+music_volume: 0.18
+
+# Subtitr uslubi
+accent_color: "FF6A2B"    # aytilayotgan so'z va hook rangi
+text_color: "FFFFFF"
+sub_size: 78
+hook_size: 110
+title_size: 84
+max_words_per_chunk: 3
+uppercase: true

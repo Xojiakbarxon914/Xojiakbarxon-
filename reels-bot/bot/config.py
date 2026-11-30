@@ -43,7 +43,7 @@ class Settings:
     claude_model: str = "claude-opus-5-5"
     claude_effort: str = "medium"
 
-    whisper_model: str = "small"
+    whisper_model: str = "large-v3-turbo"
     whisper_language: str | None = None  # None - avtomatik aniqlash; o'zbekcha uchun "uz"
     whisper_device: str = "cpu"
     whisper_compute_type: str = "int8"
@@ -53,6 +53,10 @@ class Settings:
     allowed_user_ids: frozenset[int] = frozenset()
     admin_ids: frozenset[int] = frozenset()
     enabled_templates: tuple[str, ...] = ("reels-montaj",)
+
+    welcome_credits: int = 0
+    payment_info: str = ""
+    db_path: Path = ROOT / "data" / "bot.sqlite3"
 
     skills_dir: Path = ROOT / "skills"
     music_dir: Path = ROOT / "assets" / "music"
@@ -91,7 +95,7 @@ class Settings:
             use_claude=has_key and _bool(g("USE_CLAUDE"), True),
             claude_model=g("CLAUDE_MODEL", "claude-opus-5-5"),
             claude_effort=g("CLAUDE_EFFORT", "medium"),
-            whisper_model=g("WHISPER_MODEL", "small"),
+            whisper_model=g("WHISPER_MODEL", "large-v3-turbo"),
             whisper_language=(g("WHISPER_LANGUAGE") or "").strip() or None,
             whisper_device=g("WHISPER_DEVICE", "cpu"),
             whisper_compute_type=g("WHISPER_COMPUTE_TYPE", "int8"),
@@ -102,6 +106,9 @@ class Settings:
             enabled_templates=tuple(
                 t.strip() for t in g("ENABLED_TEMPLATES", "reels-montaj").split(",") if t.strip()
             ),
+            welcome_credits=int(g("WELCOME_CREDITS", "0")),
+            payment_info=g("PAYMENT_INFO", ""),
+            db_path=_path(g("DB_PATH"), "data/bot.sqlite3"),
             skills_dir=_path(g("SKILLS_DIR"), "skills"),
             music_dir=_path(g("MUSIC_DIR"), "assets/music"),
             work_dir=_path(g("WORK_DIR"), "data/jobs"),
